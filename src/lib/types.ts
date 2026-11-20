@@ -99,7 +99,7 @@ export const fallbackEvents: PickYourOwnEvent[] = [
     endTime: "4:00 PM",
     description:
       "Join me for a cozy afternoon making a winter wreath to take home. All supplies are provided — just bring yourself. Limited spaces available.",
-    spotsAvailable: 6,
+    spotsAvailable: 7,
     priceCents: 7500,
     currency: "CAD",
   },
