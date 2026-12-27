@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BouquetGrid } from "@/components/BouquetCard";
 import { PageHeader } from "@/components/AboutTeaser";
 import { getBouquets, getSiteSettings } from "@/lib/queries";
@@ -37,7 +38,11 @@ export default async function BouquetsPage() {
           </h2>
           <p className="text-warm-brown/80">
             Everyday bouquets are closed until next spring. Wedding and event requests for next
-            year are still open on the home page.
+            year are still open on the{" "}
+            <Link href="/weddings" className="text-sage-dark underline underline-offset-2 hover:text-sage">
+              weddings page
+            </Link>
+            .
           </p>
         </div>
       </section>

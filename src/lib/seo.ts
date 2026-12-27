@@ -149,6 +149,7 @@ export function getLocalBusinessJsonLd(options?: {
       "locally grown flowers",
       "pick your own flowers",
       "flower workshops",
+      "wedding flowers",
       "Woodstock NB",
       "Bedell NB",
     ],

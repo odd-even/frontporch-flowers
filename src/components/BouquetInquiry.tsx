@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { Reveal } from "@/components/Reveal";
 import {
@@ -194,7 +195,7 @@ export const PRESENTATION_OPTIONS = [
     shortLabel: "Weddings & events",
     hint: "for next year",
     price: "Get in touch",
-    imageSrc: "/photos/boquets/custom-arrangement.webp",
+    imageSrc: "/photos/weddings/img_3427.jpg",
   },
 ] as const;
 
@@ -952,6 +953,11 @@ function InquiryModal({
   eventRequest?: boolean;
 }) {
   const formRef = useRef<HTMLFormElement>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -968,9 +974,9 @@ function InquiryModal({
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-charcoal/60"
       onClick={onClose}
@@ -1219,7 +1225,8 @@ function InquiryModal({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

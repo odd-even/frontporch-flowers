@@ -17,7 +17,9 @@ import {
   type HeaderSurfaceState,
 } from "@/lib/header-surface";
 
-const navLinks: { href: string; label: string }[] = [];
+const navLinks: { href: string; label: string }[] = [
+  { href: "/weddings", label: "Weddings" },
+];
 const INSTAGRAM_URL = "https://www.instagram.com/front_porchflowers";
 const FACEBOOK_URL = getFacebookPageUrl();
 
@@ -242,19 +244,26 @@ export function Header() {
                 lightNavText={lightText}
                 surfaceAccent={surfaceState.accentColor}
               />
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`relative z-10 px-3 py-1.5 text-sm font-medium tracking-wide rounded-full whitespace-nowrap transition-colors duration-200 ${
-                    lightText
-                      ? "text-cream/70 hover:text-cream"
-                      : "text-warm-brown hover:text-terracotta"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`relative z-10 px-3 py-1.5 text-sm font-medium tracking-wide rounded-full whitespace-nowrap transition-colors duration-200 ${
+                      lightText
+                        ? isActive
+                          ? "text-cream"
+                          : "text-cream/70 hover:text-cream"
+                        : isActive
+                          ? "text-charcoal"
+                          : "text-warm-brown hover:text-terracotta"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
             </div>
             <div className={socialPillClass(lightText)}>
               <a

@@ -2,6 +2,7 @@ export type PhotoCategory =
   | "bouquets"
   | "gardening"
   | "workshops"
+  | "weddings"
   | "general";
 
 export type GalleryFilter = PhotoCategory | "all";
@@ -16,6 +17,7 @@ export interface SitePhoto {
 export const GALLERY_FILTERS: { id: GalleryFilter; label: string }[] = [
   { id: "all", label: "All" },
   { id: "bouquets", label: "Bouquets" },
+  { id: "weddings", label: "Weddings" },
   { id: "gardening", label: "Garden" },
   { id: "workshops", label: "Workshops" },
 ];

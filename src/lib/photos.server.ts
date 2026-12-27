@@ -10,6 +10,7 @@ const FOLDER_CATEGORY: Record<string, PhotoCategory> = {
   bouquets: "bouquets",
   gardening: "gardening",
   rhoda: "gardening",
+  weddings: "weddings",
   "hydrangia workshop": "workshops",
   "wreath workshop": "workshops",
   "bouquet workshop": "workshops",
@@ -20,8 +21,55 @@ const ALT_BY_CATEGORY: Record<PhotoCategory, string> = {
   bouquets: "Wild whimsical bouquet by Front Porch Flowers",
   gardening: "Backyard garden flowers at Front Porch Flowers",
   workshops: "Flower workshop at Front Porch Flowers",
+  weddings: "Wedding florals by Front Porch Flowers",
   general: "Front Porch Flowers",
 };
+
+const WEDDING_ALT_BY_FILE: Record<string, string> = {
+  "img_0146.jpg": "Close-up of a garden wedding bouquet with lisianthus and delphinium",
+  "img_0210.jpg": "Mixed wedding bouquet in a glass vase on a porch rail",
+  "img_0360.jpg": "Wedding arrangement in a white pedestal vase",
+  "img_0361.jpg": "Garden-style wedding flowers in a white vase",
+  "img_0371.jpg": "Overflowing mixed wedding arrangement with greenery",
+  "img_3320.jpg": "Bridal and bridesmaid bouquets lined along a porch railing",
+  "img_3325.jpg": "Close-up of wedding flowers with cream, peach, and blue blooms",
+  "img_3427.jpg": "Bride and bridesmaids holding Front Porch Flowers bouquets",
+  "img_3428.jpg": "Bridal party holding wildflower wedding bouquets",
+  "img_3655.jpg": "Bride and groom holding a mixed wedding bouquet",
+  "img_3853.jpg": "Mixed wedding bouquet resting on a porch bench",
+  "img_3854.jpg": "Wedding bouquet close-up with lisianthus, delphinium, and eucalyptus",
+  "img_3855.jpg": "Garden wedding bouquet with mixed seasonal blooms",
+  "img_4071.jpg": "Wedding flowers overflowing a wooden crate",
+  "img_4072.jpg": "Crate arrangement of mixed wedding flowers",
+  "img_4073.jpg": "Wedding crate arrangement with ceremony chairs behind",
+  "img_4087.jpg": "Close-up of wedding florals with zinnias and hydrangea",
+  "img_4088.jpg": "Close-up of hydrangea, scabiosa, and mixed wedding blooms",
+  "img_4090.jpg": "Vertical view of wedding flowers with trailing greenery",
+  "img_4091.jpg": "Stacked wooden crates overflowing with wedding flowers",
+};
+
+const WEDDING_PHOTO_ORDER = [
+  "img_3427.jpg",
+  "img_3320.jpg",
+  "img_0210.jpg",
+  "img_0146.jpg",
+  "img_4071.jpg",
+  "img_3655.jpg",
+  "img_3428.jpg",
+  "img_0371.jpg",
+  "img_4091.jpg",
+  "img_3325.jpg",
+  "img_3854.jpg",
+  "img_0360.jpg",
+  "img_4073.jpg",
+  "img_3853.jpg",
+  "img_4087.jpg",
+  "img_0361.jpg",
+  "img_4072.jpg",
+  "img_3855.jpg",
+  "img_4088.jpg",
+  "img_4090.jpg",
+] as const;
 
 const IMAGE_EXT = /\.(jpe?g|png|webp)$/i;
 
@@ -48,6 +96,10 @@ function altForPhoto(relativePath: string, category: PhotoCategory): string {
   }
   if (folder === "rhoda") {
     return "Rhoda of Front Porch Flowers";
+  }
+  if (folder === "weddings") {
+    const filename = relativePath.split("/").pop() || "";
+    return WEDDING_ALT_BY_FILE[filename] || ALT_BY_CATEGORY.weddings;
   }
 
   return ALT_BY_CATEGORY[category];
@@ -337,6 +389,25 @@ export function getPickYourOwnPhoto(): SitePhoto {
 
 export function getWorkshopPhotos(): SitePhoto[] {
   return getPhotosByCategory("workshops");
+}
+
+/** Wedding photos in a curated order for the weddings page and homepage teaser. */
+export function getWeddingPhotos(): SitePhoto[] {
+  const photos = getPhotosByCategory("weddings");
+  const byFile = new Map(
+    photos.map((photo) => [decodeURIComponent(photo.src).split("/").pop() || "", photo])
+  );
+
+  const ordered: SitePhoto[] = [];
+  for (const filename of WEDDING_PHOTO_ORDER) {
+    const photo = byFile.get(filename);
+    if (photo) {
+      ordered.push(photo);
+      byFile.delete(filename);
+    }
+  }
+
+  return [...ordered, ...byFile.values()];
 }
 
 function workshopPhotosInFolder(subcategory: string): SitePhoto[] {
