@@ -11,6 +11,7 @@ const FOLDER_CATEGORY: Record<string, PhotoCategory> = {
   gardening: "gardening",
   rhoda: "gardening",
   weddings: "weddings",
+  hero: "general",
   "hydrangia workshop": "workshops",
   "wreath workshop": "workshops",
   "bouquet workshop": "workshops",
@@ -95,7 +96,20 @@ function altForPhoto(relativePath: string, category: PhotoCategory): string {
     return "Dried floral pumpkin arrangement workshop at Front Porch Flowers";
   }
   if (folder === "rhoda") {
+    const filename = relativePath.split("/").pop() || "";
+    if (filename === "about.jpg") {
+      return "Rhoda gathering flowers beside the greenhouse at Front Porch Flowers";
+    }
     return "Rhoda of Front Porch Flowers";
+  }
+  if (folder === "hero") {
+    return "Front Porch Flowers greenhouse and garden in Woodstock, NB";
+  }
+  if (relativePath.endsWith("gardening/pick-your-own.jpg")) {
+    return "Picking zinnias at pick-your-own in the Front Porch Flowers garden";
+  }
+  if (relativePath.endsWith("gardening/pick-your-own-cutting.jpg")) {
+    return "Cutting zinnias in the Front Porch Flowers garden";
   }
   if (folder === "weddings") {
     const filename = relativePath.split("/").pop() || "";
@@ -177,11 +191,12 @@ const EXCLUDED_FROM_GALLERY = new Set([
   "/photos/boquets/hero-IMG_4193.webp",
   "/photos/boquets/bucket-img-3993.jpg",
   "/photos/706d1a0e22bfb79deb54ddb65fb3f1a4.jpg",
+  "/photos/hero/banner.jpg",
 ]);
 
 /** Featured first in the homepage scroll and gallery grid. */
 const GALLERY_PINNED_SRCS = [
-  "/photos/gardening/pick-your-own-cover.jpg",
+  "/photos/gardening/pick-your-own.jpg",
 ] as const;
 
 function photoMtimeMs(src: string): number {
@@ -258,6 +273,8 @@ export function getPhotoAt(index: number, category?: PhotoCategory): SitePhoto |
 }
 
 const HERO_PHOTO_SRCS = [
+  "/photos/hero/banner.jpg",
+  "/photos/gardening/pick-your-own-cutting.jpg",
   "/photos/boquets/hero-evi4.webp",
   "/photos/boquets/hero-img-4252.webp",
   "/photos/boquets/hero-IMG_4193.webp",
@@ -265,7 +282,7 @@ const HERO_PHOTO_SRCS = [
 
 const HERO_PHOTO_SRC = HERO_PHOTO_SRCS[0];
 
-const PICK_YOUR_OWN_PHOTO_SRC = "/photos/gardening/pick-your-own-cover.jpg";
+const PICK_YOUR_OWN_PHOTO_SRC = "/photos/gardening/pick-your-own.jpg";
 
 /** Flanks the Meet Rhoda card in the about scroll strip. */
 const ABOUT_STRIP_LEFT_RHODA_SRC =
@@ -323,7 +340,7 @@ export function getMeetRhodaPhoto(): SitePhoto {
   return (
     getAllPhotos().find((photo) => photo.src === MEET_RHODA_PHOTO_SRC) ?? {
       src: MEET_RHODA_PHOTO_SRC,
-      alt: "Rhoda in the zinnia field",
+      alt: "Rhoda gathering flowers beside the greenhouse at Front Porch Flowers",
       category: "gardening",
       subcategory: "rhoda",
     }
@@ -380,7 +397,7 @@ export function getPickYourOwnPhoto(): SitePhoto {
   return (
     getAllPhotos().find((photo) => photo.src === PICK_YOUR_OWN_PHOTO_SRC) || {
       src: PICK_YOUR_OWN_PHOTO_SRC,
-      alt: "Front Porch Flowers greenhouse and garden in Woodstock, NB",
+      alt: "Picking zinnias at pick-your-own in the Front Porch Flowers garden",
       category: "gardening",
       subcategory: "gardening",
     }

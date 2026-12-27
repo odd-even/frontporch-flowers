@@ -33,6 +33,12 @@ export function Hero({ tagline, photos }: HeroProps) {
     if (src.includes("hero-evi")) {
       return "object-cover object-[62%_32%] md:object-center";
     }
+    if (src.includes("/hero/banner")) {
+      return "object-cover object-[6%_42%] md:object-center";
+    }
+    if (src.includes("pick-your-own-cutting")) {
+      return "object-cover object-[center_38%] md:object-center";
+    }
     return "object-cover object-[center_32%] md:object-center";
   }
 

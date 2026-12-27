@@ -21,7 +21,7 @@ const HOW_IT_WORKS = [
   },
   {
     title: "Tell me about the day",
-    body: "Share your date, colours, and what you need — bridal bouquet, party flowers, or a few arrangements. I'll follow up by email.",
+    body: "Share your date, ribbon colour, and how many bridal bouquets, bridesmaid bouquets, or DIY buckets you need. I'll follow up by email.",
   },
   {
     title: "Local pickup",
@@ -30,6 +30,24 @@ const HOW_IT_WORKS = [
   {
     title: "Nature leads the palette",
     body: "I can't promise a specific stem. I can work in a soft palette or a bright one, using whatever is happiest in the garden that week.",
+  },
+] as const;
+
+const WEDDING_OPTIONS = [
+  {
+    title: "Bridal bouquet",
+    price: "$175",
+    body: "Ribbon in cream, blush, or sage.",
+  },
+  {
+    title: "Bridesmaid bouquet",
+    price: "$85",
+    body: "Ribbon in cream, blush, or sage.",
+  },
+  {
+    title: "DIY bucket",
+    price: "$75",
+    body: "100 plus stems, ready for you to arrange.",
   },
 ] as const;
 
@@ -119,6 +137,32 @@ export default function WeddingsPage() {
               </article>
             ))}
           </Reveal>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20 bg-cream-dark/30">
+        <div className="max-w-6xl mx-auto px-6">
+          <Reveal variant="up" className="mb-10">
+            <p className="text-sage text-sm uppercase tracking-[0.2em] mb-3">Wedding options</p>
+            <h2 className="font-display text-3xl md:text-4xl text-charcoal mb-3">
+              Bouquets and DIY buckets
+            </h2>
+            <p className="text-warm-brown/80 max-w-2xl leading-relaxed">
+              Bridal and bridesmaid bouquets come with a cream, blush, or sage ribbon.
+              DIY buckets are 100 plus stems, ready to arrange yourselves.
+            </p>
+          </Reveal>
+          <div className="grid md:grid-cols-3 gap-4 md:gap-6">
+            {WEDDING_OPTIONS.map((item) => (
+              <Reveal key={item.title} variant="up">
+                <article className="h-full rounded-2xl border border-sage/15 bg-cream px-6 py-6">
+                  <p className="text-terracotta font-medium mb-2">{item.price}</p>
+                  <h3 className="font-display text-2xl text-charcoal mb-2">{item.title}</h3>
+                  <p className="text-warm-brown/80 leading-relaxed">{item.body}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 

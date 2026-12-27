@@ -194,7 +194,7 @@ export const PRESENTATION_OPTIONS = [
     label: "Weddings & events",
     shortLabel: "Weddings & events",
     hint: "for next year",
-    price: "Get in touch",
+    price: "From $75",
     imageSrc: "/photos/weddings/img_3427.jpg",
   },
 ] as const;
@@ -211,6 +211,67 @@ export type PresentationId = (typeof PRESENTATION_OPTIONS)[number]["id"];
 type QuantityId = (typeof QUANTITY_OPTIONS)[number]["id"];
 
 const QUANTITY_ORDER: QuantityId[] = ["1", "2", "3", "4+"];
+
+const WEDDING_QTY_MAX = 12;
+
+const WEDDING_ITEMS = [
+  {
+    id: "bridal",
+    label: "Bridal bouquet",
+    hint: "Ribbon in cream, blush, or sage",
+    price: 175,
+  },
+  {
+    id: "bridesmaid",
+    label: "Bridesmaid bouquet",
+    hint: "Ribbon in cream, blush, or sage",
+    price: 85,
+  },
+  {
+    id: "diy-bucket",
+    label: "DIY bucket",
+    hint: "100 plus stems",
+    price: 75,
+  },
+] as const;
+
+const RIBBON_OPTIONS = [
+  { id: "cream", label: "Cream", hint: "soft ivory ribbon" },
+  { id: "blush", label: "Blush", hint: "warm pink ribbon" },
+  { id: "sage", label: "Sage", hint: "garden green ribbon" },
+] as const;
+
+type RibbonId = (typeof RIBBON_OPTIONS)[number]["id"];
+
+type WeddingOrder = {
+  bridal: number;
+  bridesmaid: number;
+  diyBucket: number;
+  ribbon: RibbonId;
+};
+
+const DEFAULT_WEDDING_ORDER: WeddingOrder = {
+  bridal: 1,
+  bridesmaid: 0,
+  diyBucket: 0,
+  ribbon: "cream",
+};
+
+function weddingOrderCount(order: WeddingOrder): number {
+  return order.bridal + order.bridesmaid + order.diyBucket;
+}
+
+function weddingOrderTotal(order: WeddingOrder): number {
+  return (
+    order.bridal * WEDDING_ITEMS[0].price +
+    order.bridesmaid * WEDDING_ITEMS[1].price +
+    order.diyBucket * WEDDING_ITEMS[2].price
+  );
+}
+
+function formatWeddingTotal(order: WeddingOrder): string {
+  return `$${weddingOrderTotal(order)}`;
+}
 
 type BouquetPreferences = {
   color: ColorId;
@@ -364,7 +425,11 @@ function buildMessage(
   pickupDate: PickupDateId,
   customDateNote: string,
   note: string,
-  options?: { finishFirst?: boolean; dayOptions?: DayOption[] }
+  options?: {
+    finishFirst?: boolean;
+    dayOptions?: DayOption[];
+    weddingOrder?: WeddingOrder;
+  }
 ) {
   const colorLabel = COLOR_OPTIONS.find((o) => o.id === color)?.label ?? color;
   const presentationOption = PRESENTATION_OPTIONS.find((o) => o.id === presentation);
@@ -375,6 +440,37 @@ function buildMessage(
     customDateNote,
     options?.dayOptions ?? getUpcomingDays()
   );
+  const weddingOrder = options?.weddingOrder;
+
+  if (weddingOrder) {
+    const ribbonLabel =
+      RIBBON_OPTIONS.find((option) => option.id === weddingOrder.ribbon)?.label ??
+      weddingOrder.ribbon;
+    const lines = [
+      "Hi Rhoda! I'd like to request wedding or event flowers.",
+      "",
+      `Bridal bouquets: ${weddingOrder.bridal} ($175 each)`,
+      `Bridesmaid bouquets: ${weddingOrder.bridesmaid} ($85 each)`,
+      `DIY buckets: ${weddingOrder.diyBucket} ($75 each, 100 plus stems)`,
+    ];
+
+    if (weddingOrder.bridal + weddingOrder.bridesmaid > 0) {
+      lines.push(`Ribbon colour: ${ribbonLabel}`);
+    }
+
+    lines.push(
+      `Color scheme: ${colorLabel}`,
+      `Event date: ${pickupLabel}`,
+      `Estimated total: ${formatWeddingTotal(weddingOrder)}`
+    );
+
+    if (note.trim()) {
+      lines.push("", `A few more details: ${note.trim()}`);
+    }
+
+    lines.push("", "Thanks!");
+    return lines.join("\n");
+  }
 
   const intro = options?.finishFirst
     ? `Hi Rhoda! I'd like a bouquet finished ${presentationLabel.toLowerCase()}.`
@@ -803,6 +899,138 @@ function QuantityStepper({
   );
 }
 
+function NumberStepper({
+  value,
+  onChange,
+  legend,
+  hint,
+  min = 0,
+  max = WEDDING_QTY_MAX,
+}: {
+  value: number;
+  onChange: (value: number) => void;
+  legend: string;
+  hint?: string;
+  min?: number;
+  max?: number;
+}) {
+  const stepperButtonClass =
+    "flex flex-1 items-center justify-center text-warm-brown/85 transition-colors hover:text-charcoal hover:bg-sage/10 disabled:opacity-30 disabled:pointer-events-none";
+
+  return (
+    <fieldset>
+      <legend className="text-sm font-medium text-charcoal mb-1">{legend}</legend>
+      {hint ? <p className="text-xs text-warm-brown/85 mb-2">{hint}</p> : null}
+      <div className="flex w-full items-stretch overflow-hidden rounded-xl border border-sage/45 bg-cream">
+        <button
+          type="button"
+          onClick={() => onChange(Math.max(min, value - 1))}
+          disabled={value <= min}
+          aria-label={`Decrease ${legend.toLowerCase()}`}
+          className={`${stepperButtonClass} border-r border-sage/45 py-3`}
+        >
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <span
+          className="flex min-w-[4rem] flex-[2] items-center justify-center px-4 py-3 text-lg font-medium tabular-nums text-charcoal"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {value}
+        </span>
+        <button
+          type="button"
+          onClick={() => onChange(Math.min(max, value + 1))}
+          disabled={value >= max}
+          aria-label={`Increase ${legend.toLowerCase()}`}
+          className={`${stepperButtonClass} border-l border-sage/45 py-3`}
+        >
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
+          </svg>
+        </button>
+      </div>
+    </fieldset>
+  );
+}
+
+function WeddingOrderFields({
+  value,
+  onChange,
+}: {
+  value: WeddingOrder;
+  onChange: (next: WeddingOrder) => void;
+}) {
+  const needsRibbon = value.bridal + value.bridesmaid > 0;
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <p className="text-sm font-medium text-charcoal mb-3">Wedding flowers</p>
+        <div className="space-y-4">
+          <NumberStepper
+            legend="Bridal bouquets · $175"
+            hint="Ribbon in cream, blush, or sage"
+            value={value.bridal}
+            onChange={(bridal) => onChange({ ...value, bridal })}
+          />
+          <NumberStepper
+            legend="Bridesmaid bouquets · $85"
+            hint="Ribbon in cream, blush, or sage"
+            value={value.bridesmaid}
+            onChange={(bridesmaid) => onChange({ ...value, bridesmaid })}
+          />
+          <NumberStepper
+            legend="DIY buckets · $75"
+            hint="100 plus stems"
+            value={value.diyBucket}
+            onChange={(diyBucket) => onChange({ ...value, diyBucket })}
+          />
+        </div>
+      </div>
+
+      {needsRibbon ? (
+        <fieldset>
+          <legend className="text-sm font-medium text-charcoal mb-3">Ribbon colour</legend>
+          <div className="grid grid-cols-3 gap-2">
+            {RIBBON_OPTIONS.map((option) => {
+              const isSelected = value.ribbon === option.id;
+              return (
+                <label
+                  key={option.id}
+                  className={`cursor-pointer rounded-xl border px-3 py-3 text-center transition-colors ${
+                    isSelected
+                      ? "border-sage bg-sage/10"
+                      : "border-sage/45 hover:border-sage/60 bg-cream"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="ribbon"
+                    value={option.id}
+                    checked={isSelected}
+                    onChange={() => onChange({ ...value, ribbon: option.id })}
+                    className="sr-only"
+                  />
+                  <span className="block text-sm font-medium text-charcoal">{option.label}</span>
+                  <span className="mt-0.5 block text-[11px] text-warm-brown/85">{option.hint}</span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
+      ) : null}
+
+      <div className="rounded-2xl bg-sage/10 px-4 py-3.5 flex items-center justify-between gap-3">
+        <p className="text-sm font-medium text-charcoal">Estimated total</p>
+        <p className="text-lg font-medium text-charcoal tabular-nums">{formatWeddingTotal(value)}</p>
+      </div>
+    </div>
+  );
+}
+
 function PresentationChooser({
   value,
   onChange,
@@ -892,6 +1120,8 @@ function InquiryModal({
   setPresentation,
   quantity,
   setQuantity,
+  weddingOrder,
+  setWeddingOrder,
   color,
   setColor,
   pickupDate,
@@ -926,6 +1156,8 @@ function InquiryModal({
   setPresentation?: (id: PresentationId) => void;
   quantity: QuantityId;
   setQuantity: (id: QuantityId) => void;
+  weddingOrder: WeddingOrder;
+  setWeddingOrder: (order: WeddingOrder) => void;
   color: ColorId;
   setColor: (id: ColorId) => void;
   pickupDate: PickupDateId;
@@ -1026,7 +1258,7 @@ function InquiryModal({
             <div className="text-center py-4">
               <p className="font-display text-2xl text-charcoal mb-3">Request sent</p>
               <p className="text-warm-brown/90 text-sm leading-relaxed mb-6">
-                Thanks! Your bouquet request is on its way to Rhoda. She&apos;ll follow up by email
+                Thanks! Your request is on its way to Rhoda. She&apos;ll follow up by email
                 soon.
               </p>
               <button
@@ -1062,11 +1294,11 @@ function InquiryModal({
                   <PresentationChooser value={presentation} onChange={setPresentation} />
                 )}
 
-                <QuantityStepper
-                  value={quantity}
-                  onChange={setQuantity}
-                  legend={eventRequest ? "How many arrangements?" : undefined}
-                />
+                {eventRequest ? (
+                  <WeddingOrderFields value={weddingOrder} onChange={setWeddingOrder} />
+                ) : (
+                  <QuantityStepper value={quantity} onChange={setQuantity} />
+                )}
 
                 {eventRequest ? (
                   <div>
@@ -1240,6 +1472,7 @@ export function BouquetInquiry({
   const [color, setColor] = useState<ColorId>(defaults.color);
   const [presentation, setPresentation] = useState<PresentationId>(defaults.presentation);
   const [quantity, setQuantity] = useState<QuantityId>(defaults.quantity);
+  const [weddingOrder, setWeddingOrder] = useState<WeddingOrder>(DEFAULT_WEDDING_ORDER);
   const [pickupDate, setPickupDate] = useState<PickupDateId>("");
   const [customDateNote, setCustomDateNote] = useState("");
   const [customerName, setCustomerName] = useState("");
@@ -1264,6 +1497,7 @@ export function BouquetInquiry({
     setColor(preferences.color);
     setPresentation(preferences.presentation);
     setQuantity(preferences.quantity);
+    setWeddingOrder(DEFAULT_WEDDING_ORDER);
     setPickupDate(getDefaultPickupDate(days));
     setCustomDateNote("");
     setCustomerName("");
@@ -1287,6 +1521,11 @@ export function BouquetInquiry({
   }
 
   async function handleSubmitEmail() {
+    if (eventRequest && weddingOrderCount(weddingOrder) === 0) {
+      setSubmitError("Choose at least one bridal bouquet, bridesmaid bouquet, or DIY bucket.");
+      return;
+    }
+
     setSubmitError(null);
     setSubmitting(true);
     setSubmittingMode("email");
@@ -1299,9 +1538,11 @@ export function BouquetInquiry({
       pickupDate,
       customDateNote,
       note,
-      { dayOptions }
+      { dayOptions, weddingOrder: eventRequest ? weddingOrder : undefined }
     );
-    const subject = `Bouquet request: ${bouquetTitle}`;
+    const subject = eventRequest
+      ? "Wedding request"
+      : `Bouquet request: ${bouquetTitle}`;
 
     try {
       await submitBouquetEmail({
@@ -1367,7 +1608,7 @@ export function BouquetInquiry({
         title={eventRequest ? "Weddings & events" : `Something like ${bouquetTitle}`}
         description={
           eventRequest
-            ? "Tell Rhoda about your wedding or event for next year. She'll follow up by email."
+            ? "Choose bridal bouquets, bridesmaid bouquets, or DIY buckets. She'll follow up by email."
             : canPay
               ? "Pick your preferences — pay now with Square, or send a request for Rhoda to follow up."
               : "Pick a few preferences and send your request straight to Rhoda."
@@ -1376,6 +1617,8 @@ export function BouquetInquiry({
         setPresentation={setPresentation}
         quantity={quantity}
         setQuantity={setQuantity}
+        weddingOrder={weddingOrder}
+        setWeddingOrder={setWeddingOrder}
         color={color}
         setColor={setColor}
         pickupDate={pickupDate}
@@ -1417,6 +1660,7 @@ function BouquetOrderSession({
   const [presentation, setPresentation] = useState<PresentationId>("sleeve");
   const [color, setColor] = useState<ColorId>(DEFAULT_PREFERENCES.color);
   const [quantity, setQuantity] = useState<QuantityId>(DEFAULT_PREFERENCES.quantity);
+  const [weddingOrder, setWeddingOrder] = useState<WeddingOrder>(DEFAULT_WEDDING_ORDER);
   const [pickupDate, setPickupDate] = useState<PickupDateId>("");
   const [customDateNote, setCustomDateNote] = useState("");
   const [customerName, setCustomerName] = useState("");
@@ -1440,6 +1684,7 @@ function BouquetOrderSession({
     setPresentation(nextPresentation);
     setColor(DEFAULT_PREFERENCES.color);
     setQuantity(DEFAULT_PREFERENCES.quantity);
+    setWeddingOrder(DEFAULT_WEDDING_ORDER);
     setPickupDate(getDefaultPickupDate(days));
     setCustomDateNote("");
     setCustomerName("");
@@ -1463,6 +1708,11 @@ function BouquetOrderSession({
   }
 
   async function handleSubmitEmail() {
+    if (eventRequest && weddingOrderCount(weddingOrder) === 0) {
+      setSubmitError("Choose at least one bridal bouquet, bridesmaid bouquet, or DIY bucket.");
+      return;
+    }
+
     setSubmitError(null);
     setSubmitting(true);
     setSubmittingMode("email");
@@ -1477,9 +1727,15 @@ function BouquetOrderSession({
       pickupDate,
       customDateNote,
       note,
-      { finishFirst: true, dayOptions }
+      {
+        finishFirst: true,
+        dayOptions,
+        weddingOrder: eventRequest ? weddingOrder : undefined,
+      }
     );
-    const subject = `Bouquet request: ${presentationLabel}`;
+    const subject = eventRequest
+      ? "Wedding request"
+      : `Bouquet request: ${presentationLabel}`;
 
     try {
       await submitBouquetEmail({
@@ -1540,7 +1796,7 @@ function BouquetOrderSession({
         title={eventRequest ? "Weddings & events" : presentationLabel}
         description={
           eventRequest
-            ? "Tell Rhoda about your wedding or event for next year. She'll follow up by email."
+            ? "Choose bridal bouquets, bridesmaid bouquets, or DIY buckets. She'll follow up by email."
             : canPay
               ? "Choose colour and timing — pay now with Square, or send a request for Rhoda to follow up."
               : "Choose colour and timing — then send your request to Rhoda."
@@ -1549,6 +1805,8 @@ function BouquetOrderSession({
         setPresentation={setPresentation}
         quantity={quantity}
         setQuantity={setQuantity}
+        weddingOrder={weddingOrder}
+        setWeddingOrder={setWeddingOrder}
         color={color}
         setColor={setColor}
         pickupDate={pickupDate}
