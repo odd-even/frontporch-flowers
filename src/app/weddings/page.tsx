@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { PageHeader } from "@/components/AboutTeaser";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { Reveal } from "@/components/Reveal";
+import { WeddingHero } from "@/components/WeddingHero";
 import { WeddingInquiryButton } from "@/components/WeddingInquiryButton";
-import { getWeddingPhotos } from "@/lib/photos.server";
+import { getWeddingBannerPhoto, getWeddingPhotos } from "@/lib/photos.server";
 import { pageMetadata } from "@/lib/seo";
 import { isSquareConfigured } from "@/lib/square";
 
@@ -60,18 +60,17 @@ const THINGS_TO_KNOW = [
 
 export default function WeddingsPage() {
   const photos = getWeddingPhotos();
+  const banner = getWeddingBannerPhoto();
   const feature =
     photos.find((photo) => photo.src.includes("img_0210")) || photos[0];
-  const galleryPhotos = photos.filter((photo) => photo.src !== feature?.src);
+  const galleryPhotos = photos.filter(
+    (photo) => photo.src !== feature?.src && photo.src !== banner.src
+  );
   const squareReady = isSquareConfigured();
 
   return (
     <>
-      <PageHeader
-        eyebrow="For your day"
-        title="Weddings"
-        description="Garden-grown flowers for smaller weddings — bridal bouquets, party flowers, and arrangements cut from what's blooming in my backyard."
-      />
+      <WeddingHero photo={banner} squareReady={squareReady} />
 
       <section className="py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-center">
@@ -140,7 +139,7 @@ export default function WeddingsPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-20 bg-cream-dark/30">
+      <section id="wedding-options" className="scroll-mt-24 py-16 md:py-20 bg-cream-dark/30">
         <div className="max-w-6xl mx-auto px-6">
           <Reveal variant="up" className="mb-10">
             <p className="text-sage text-sm uppercase tracking-[0.2em] mb-3">Wedding options</p>

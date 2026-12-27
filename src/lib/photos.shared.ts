@@ -25,5 +25,8 @@ export const GALLERY_FILTERS: { id: GalleryFilter; label: string }[] = [
 /** Full-resolution source for the Meet Rhoda opening card. */
 export const MEET_RHODA_PHOTO_SRC = "/photos/rhoda/about.jpg";
 
+/** Bride and bridesmaids lined up, used as the weddings page banner. */
+export const WEDDING_BANNER_PHOTO_SRC = "/photos/weddings/img_3428.jpg";
+
 /** Square crop for the sticky request button avatar. */
 export const BUTTON_RHODA_PHOTO_SRC = "/photos/rhoda/button-portrait.png";

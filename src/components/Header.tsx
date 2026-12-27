@@ -61,6 +61,7 @@ const socialIconClass = (lightText: boolean) =>
 export function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const hasImageHero = isHome || pathname === "/weddings";
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [scrollY, setScrollY] = useState(0);
@@ -69,7 +70,7 @@ export function Header() {
   const pendingSectionRef = useRef<HomeSectionId | null>(null);
 
   useEffect(() => {
-    if (!isHome) return;
+    if (!hasImageHero) return;
 
     const updateSurface = () => {
       const probeY = (headerRef.current?.offsetHeight ?? 56) * 0.55;
@@ -94,19 +95,20 @@ export function Header() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", updateSurface);
     };
-  }, [isHome]);
+  }, [hasImageHero, pathname]);
 
-  const onHero = isHome && surfaceState.surface === "hero" && !open;
+  const onHero = hasImageHero && surfaceState.surface === "hero" && !open;
   const heroBlurBlend =
     onHero && scrollY > 0
       ? smoothstep(Math.min(1, scrollY / HERO_BLUR_IN_PX))
       : 0;
   const heroScrimOpacity = onHero ? Math.max(0, 1 - heroBlurBlend * 1.35) : 0;
   const onHeroTop = onHero && scrollY < 1;
-  const navTheme = open || !isHome ? "dark" : surfaceState.surface;
+  const navTheme = open || !hasImageHero ? "dark" : surfaceState.surface;
   const lightText =
-    open || (!open && isHome && headerUsesLightText(surfaceState.surface, surfaceState.solidMix));
-  const showSurfaceBg = isHome && !open;
+    open ||
+    (!open && hasImageHero && headerUsesLightText(surfaceState.surface, surfaceState.solidMix));
+  const showSurfaceBg = hasImageHero && !open;
   const showHeroBlurBar = showSurfaceBg && onHero && heroBlurBlend > 0;
   const solidOpacity = showSurfaceBg && surfaceState.surface !== "hero" ? 1 : 0;
   const headerBorder = open
@@ -182,14 +184,14 @@ export function Header() {
     <>
       <header
         ref={headerRef}
-        className={`w-full z-[110] top-[var(--workshop-banner-h,0px)] ${isHome ? "fixed" : "sticky"} ${
+        className={`w-full z-[110] top-[var(--workshop-banner-h,0px)] ${hasImageHero ? "fixed" : "sticky"} ${
           open ? "max-md:hidden" : ""
         } ${
           showHeroBlurBar ? "backdrop-blur-xl backdrop-saturate-150" : ""
         } border-b bg-transparent ${headerBorder}`}
         style={showHeroBlurBar ? heroScrollBlurStyle(heroBlurBlend) : undefined}
       >
-        {!open && isHome ? (
+        {!open && hasImageHero ? (
           <>
             {onHero ? (
               <>
@@ -215,7 +217,7 @@ export function Header() {
             />
           </>
         ) : null}
-        {!open && !isHome ? (
+        {!open && !hasImageHero ? (
           <div
             className="pointer-events-none absolute inset-0 bg-cream border-b border-sage/20"
             aria-hidden="true"

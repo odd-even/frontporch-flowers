@@ -3,7 +3,11 @@ import "server-only";
 import fs from "fs";
 import path from "path";
 import type { PhotoCategory, SitePhoto } from "./photos.shared";
-import { BUTTON_RHODA_PHOTO_SRC, MEET_RHODA_PHOTO_SRC } from "./photos.shared";
+import {
+  BUTTON_RHODA_PHOTO_SRC,
+  MEET_RHODA_PHOTO_SRC,
+  WEDDING_BANNER_PHOTO_SRC,
+} from "./photos.shared";
 
 const FOLDER_CATEGORY: Record<string, PhotoCategory> = {
   boquets: "bouquets",
@@ -409,6 +413,17 @@ export function getWorkshopPhotos(): SitePhoto[] {
 }
 
 /** Wedding photos in a curated order for the weddings page and homepage teaser. */
+export function getWeddingBannerPhoto(): SitePhoto {
+  return (
+    getAllPhotos().find((photo) => photo.src === WEDDING_BANNER_PHOTO_SRC) ?? {
+      src: WEDDING_BANNER_PHOTO_SRC,
+      alt: "Bride and bridesmaids holding Front Porch Flowers bouquets",
+      category: "weddings",
+      subcategory: "weddings",
+    }
+  );
+}
+
 export function getWeddingPhotos(): SitePhoto[] {
   const photos = getPhotosByCategory("weddings");
   const byFile = new Map(
