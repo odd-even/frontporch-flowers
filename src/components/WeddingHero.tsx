@@ -32,7 +32,7 @@ export function WeddingHero({
       <div className="relative w-full px-6 md:px-8 lg:px-10 pb-12 md:pb-16 pt-24">
         <div className="max-w-2xl flex flex-col items-start">
           <p className="hero-copy-in mb-6 rounded-full bg-cream/15 backdrop-blur-sm border border-cream/20 px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-cream/90">
-            For your day
+            Now booking weddings
           </p>
           <h1 className="hero-copy-in hero-copy-in-delay-1 font-display text-5xl md:text-7xl text-cream leading-[1.1] mb-6">
             <span className="block">Garden-grown</span>
