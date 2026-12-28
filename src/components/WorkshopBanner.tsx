@@ -5,7 +5,7 @@ import { formatShortDate, workshopAnchorId } from "@/lib/utils";
 const WEDDING_BANNER_ITEM: BannerItem = {
   id: "weddings-now-booking",
   href: "/weddings",
-  eyebrow: "Weddings",
+  eyebrow: "Bridal packages",
   title: "Now booking weddings",
   detail: "· bridal bouquets, party flowers, and DIY buckets",
   cta: "See weddings",

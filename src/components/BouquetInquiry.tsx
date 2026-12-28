@@ -236,9 +236,9 @@ const WEDDING_ITEMS = [
 ] as const;
 
 const RIBBON_OPTIONS = [
-  { id: "cream", label: "Cream", hint: "soft ivory ribbon" },
-  { id: "blush", label: "Blush", hint: "warm pink ribbon" },
-  { id: "sage", label: "Sage", hint: "garden green ribbon" },
+  { id: "cream", label: "Cream" },
+  { id: "blush", label: "Blush" },
+  { id: "sage", label: "Sage" },
 ] as const;
 
 type RibbonId = (typeof RIBBON_OPTIONS)[number]["id"];
@@ -1015,7 +1015,6 @@ function WeddingOrderFields({
                     className="sr-only"
                   />
                   <span className="block text-sm font-medium text-charcoal">{option.label}</span>
-                  <span className="mt-0.5 block text-[11px] text-warm-brown/85">{option.hint}</span>
                 </label>
               );
             })}
@@ -1608,7 +1607,7 @@ export function BouquetInquiry({
         title={eventRequest ? "Weddings & events" : `Something like ${bouquetTitle}`}
         description={
           eventRequest
-            ? "Choose bridal bouquets, bridesmaid bouquets, or DIY buckets. She'll follow up by email."
+            ? "Pick bridal bouquets, bridesmaid bouquets, or DIY buckets. Rhoda will follow up by email."
             : canPay
               ? "Pick your preferences — pay now with Square, or send a request for Rhoda to follow up."
               : "Pick a few preferences and send your request straight to Rhoda."
@@ -1796,7 +1795,7 @@ function BouquetOrderSession({
         title={eventRequest ? "Weddings & events" : presentationLabel}
         description={
           eventRequest
-            ? "Choose bridal bouquets, bridesmaid bouquets, or DIY buckets. She'll follow up by email."
+            ? "Pick bridal bouquets, bridesmaid bouquets, or DIY buckets. Rhoda will follow up by email."
             : canPay
               ? "Choose colour and timing — pay now with Square, or send a request for Rhoda to follow up."
               : "Choose colour and timing — then send your request to Rhoda."

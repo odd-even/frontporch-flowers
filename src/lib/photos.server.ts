@@ -7,6 +7,7 @@ import {
   BUTTON_RHODA_PHOTO_SRC,
   MEET_RHODA_PHOTO_SRC,
   WEDDING_BANNER_PHOTO_SRC,
+  WEDDING_BANNER_PHOTO_SRCS,
 } from "./photos.shared";
 
 const FOLDER_CATEGORY: Record<string, PhotoCategory> = {
@@ -278,6 +279,7 @@ export function getPhotoAt(index: number, category?: PhotoCategory): SitePhoto |
 
 const HERO_PHOTO_SRCS = [
   "/photos/hero/banner.jpg",
+  WEDDING_BANNER_PHOTO_SRC,
   "/photos/gardening/pick-your-own-cutting.jpg",
   "/photos/boquets/hero-evi4.webp",
   "/photos/boquets/hero-img-4252.webp",
@@ -413,14 +415,16 @@ export function getWorkshopPhotos(): SitePhoto[] {
 }
 
 /** Wedding photos in a curated order for the weddings page and homepage teaser. */
-export function getWeddingBannerPhoto(): SitePhoto {
-  return (
-    getAllPhotos().find((photo) => photo.src === WEDDING_BANNER_PHOTO_SRC) ?? {
-      src: WEDDING_BANNER_PHOTO_SRC,
-      alt: "Bride and bridesmaids holding Front Porch Flowers bouquets",
-      category: "weddings",
-      subcategory: "weddings",
-    }
+export function getWeddingBannerPhotos(): SitePhoto[] {
+  const bySrc = new Map(getAllPhotos().map((photo) => [photo.src, photo]));
+  return WEDDING_BANNER_PHOTO_SRCS.map(
+    (src) =>
+      bySrc.get(src) ?? {
+        src,
+        alt: "Wedding florals by Front Porch Flowers",
+        category: "weddings" as const,
+        subcategory: "weddings",
+      }
   );
 }
 

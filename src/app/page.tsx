@@ -6,7 +6,7 @@ import { PaymentOptions } from "@/components/PaymentOptions";
 import { FacebookFeed } from "@/components/FacebookFeed";
 import { WeddingsTeaser } from "@/components/WeddingsTeaser";
 import { getContactEmail } from "@/lib/email";
-import { getHeroPhotos, getWeddingPhotos } from "@/lib/photos.server";
+import { getHeroPhotos, getWeddingBannerPhotos } from "@/lib/photos.server";
 import { getSiteSettings } from "@/lib/queries";
 import { isSquareConfigured } from "@/lib/square";
 import { LOCAL_SEO, SITE_NAME, pageMetadata } from "@/lib/seo";
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   const settings = await getSiteSettings();
   const heroPhotos = getHeroPhotos();
-  const weddingPhotos = getWeddingPhotos();
+  const weddingPhotos = getWeddingBannerPhotos();
 
   const etransferEmail =
     process.env.NEXT_PUBLIC_ETRANSFER_EMAIL || "rhoda@frontporchflowers.ca";

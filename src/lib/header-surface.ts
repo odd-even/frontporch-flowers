@@ -17,13 +17,17 @@ export type HeaderSurfaceState = {
 const HOME_SURFACE_BY_SELECTOR: Record<string, HeaderSurface> = {
   '[data-header-zone="hero"]': "hero",
   "#about": "light",
+  "#weddings": "hero",
   "#events": "light",
   "#bouquets": "light",
   "#follow": "follow",
   footer: "dark",
 };
 
-const IMAGE_ZONE_SELECTORS = new Set(['[data-header-zone="hero"]']);
+const IMAGE_ZONE_SELECTORS = new Set([
+  '[data-header-zone="hero"]',
+  "#weddings",
+]);
 
 const HOME_ZONE_SELECTORS = Object.keys(HOME_SURFACE_BY_SELECTOR);
 
@@ -81,9 +85,9 @@ function computeImageTintMix(
 
   const rect = zone.element.getBoundingClientRect();
 
-  if (zone.selector === '[data-header-zone="hero"]') {
+  if (IMAGE_ZONE_SELECTORS.has(zone.selector)) {
     const nextSelector = adjacentZoneSelector(zone.selector, "next");
-    if (nextSelector === "#about") {
+    if (nextSelector === "#about" || nextSelector === "#events") {
       const distanceToBottom = rect.bottom - probeViewportY;
       if (distanceToBottom < ZONE_BLEND_PX) {
         return 1 - distanceToBottom / ZONE_BLEND_PX;

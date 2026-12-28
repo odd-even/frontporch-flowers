@@ -127,6 +127,8 @@ export function AboutTeaserScroll({
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const base = meetBaseWidth();
 
+      const photoImg = meetPhoto.querySelector("img");
+
       if (reduceMotion || isTouchLayout()) {
         meet.style.width = "";
         meet.style.height = "";
@@ -136,6 +138,7 @@ export function AboutTeaserScroll({
         meetTextCol.style.borderRadius = "";
         meetPhoto.style.width = "";
         meetPhoto.style.marginLeft = "";
+        if (photoImg) photoImg.style.objectPosition = "";
         delete meet.dataset.open;
         return;
       }
@@ -156,6 +159,12 @@ export function AboutTeaserScroll({
       meetTextCol.style.borderRadius = corners.text;
       meetPhoto.style.marginLeft = overlap > 0 ? `${-overlap}px` : "";
       meetPhoto.style.width = `${photoWidth + overlap}px`;
+
+      // As the photo opens, pan the crop upward so Rhoda stays in frame.
+      if (photoImg) {
+        const y = 62 - eased * 24;
+        photoImg.style.objectPosition = `48% ${y}%`;
+      }
     };
 
     /** Center the Rhoda card so outer flex gutters stay matched on both sides. */
