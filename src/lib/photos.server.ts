@@ -3,13 +3,20 @@ import "server-only";
 import fs from "fs";
 import path from "path";
 import type { PhotoCategory, SitePhoto } from "./photos.shared";
-import { BUTTON_RHODA_PHOTO_SRC, MEET_RHODA_PHOTO_SRC } from "./photos.shared";
+import {
+  BUTTON_RHODA_PHOTO_SRC,
+  MEET_RHODA_PHOTO_SRC,
+  WEDDING_BANNER_PHOTO_SRC,
+  WEDDING_BANNER_PHOTO_SRCS,
+} from "./photos.shared";
 
 const FOLDER_CATEGORY: Record<string, PhotoCategory> = {
   boquets: "bouquets",
   bouquets: "bouquets",
   gardening: "gardening",
   rhoda: "gardening",
+  weddings: "weddings",
+  hero: "general",
   "hydrangia workshop": "workshops",
   "wreath workshop": "workshops",
   "bouquet workshop": "workshops",
@@ -20,8 +27,55 @@ const ALT_BY_CATEGORY: Record<PhotoCategory, string> = {
   bouquets: "Wild whimsical bouquet by Front Porch Flowers",
   gardening: "Backyard garden flowers at Front Porch Flowers",
   workshops: "Flower workshop at Front Porch Flowers",
+  weddings: "Wedding florals by Front Porch Flowers",
   general: "Front Porch Flowers",
 };
+
+const WEDDING_ALT_BY_FILE: Record<string, string> = {
+  "img_0146.jpg": "Close-up of a garden wedding bouquet with lisianthus and delphinium",
+  "img_0210.jpg": "Mixed wedding bouquet in a glass vase on a porch rail",
+  "img_0360.jpg": "Wedding arrangement in a white pedestal vase",
+  "img_0361.jpg": "Garden-style wedding flowers in a white vase",
+  "img_0371.jpg": "Overflowing mixed wedding arrangement with greenery",
+  "img_3320.jpg": "Bridal and bridesmaid bouquets lined along a porch railing",
+  "img_3325.jpg": "Close-up of wedding flowers with cream, peach, and blue blooms",
+  "img_3427.jpg": "Bride and bridesmaids holding Front Porch Flowers bouquets",
+  "img_3428.jpg": "Bridal party holding wildflower wedding bouquets",
+  "img_3655.jpg": "Bride and groom holding a mixed wedding bouquet",
+  "img_3853.jpg": "Mixed wedding bouquet resting on a porch bench",
+  "img_3854.jpg": "Wedding bouquet close-up with lisianthus, delphinium, and eucalyptus",
+  "img_3855.jpg": "Garden wedding bouquet with mixed seasonal blooms",
+  "img_4071.jpg": "Wedding flowers overflowing a wooden crate",
+  "img_4072.jpg": "Crate arrangement of mixed wedding flowers",
+  "img_4073.jpg": "Wedding crate arrangement with ceremony chairs behind",
+  "img_4087.jpg": "Close-up of wedding florals with zinnias and hydrangea",
+  "img_4088.jpg": "Close-up of hydrangea, scabiosa, and mixed wedding blooms",
+  "img_4090.jpg": "Vertical view of wedding flowers with trailing greenery",
+  "img_4091.jpg": "Stacked wooden crates overflowing with wedding flowers",
+};
+
+const WEDDING_PHOTO_ORDER = [
+  "img_3427.jpg",
+  "img_3320.jpg",
+  "img_0210.jpg",
+  "img_0146.jpg",
+  "img_4071.jpg",
+  "img_3655.jpg",
+  "img_3428.jpg",
+  "img_0371.jpg",
+  "img_4091.jpg",
+  "img_3325.jpg",
+  "img_3854.jpg",
+  "img_0360.jpg",
+  "img_4073.jpg",
+  "img_3853.jpg",
+  "img_4087.jpg",
+  "img_0361.jpg",
+  "img_4072.jpg",
+  "img_3855.jpg",
+  "img_4088.jpg",
+  "img_4090.jpg",
+] as const;
 
 const IMAGE_EXT = /\.(jpe?g|png|webp)$/i;
 
@@ -47,7 +101,24 @@ function altForPhoto(relativePath: string, category: PhotoCategory): string {
     return "Dried floral pumpkin arrangement workshop at Front Porch Flowers";
   }
   if (folder === "rhoda") {
+    const filename = relativePath.split("/").pop() || "";
+    if (filename === "about.jpg") {
+      return "Rhoda gathering flowers beside the greenhouse at Front Porch Flowers";
+    }
     return "Rhoda of Front Porch Flowers";
+  }
+  if (folder === "hero") {
+    return "Front Porch Flowers greenhouse and garden in Woodstock, NB";
+  }
+  if (relativePath.endsWith("gardening/pick-your-own.jpg")) {
+    return "Picking zinnias at pick-your-own in the Front Porch Flowers garden";
+  }
+  if (relativePath.endsWith("gardening/pick-your-own-cutting.jpg")) {
+    return "Cutting zinnias in the Front Porch Flowers garden";
+  }
+  if (folder === "weddings") {
+    const filename = relativePath.split("/").pop() || "";
+    return WEDDING_ALT_BY_FILE[filename] || ALT_BY_CATEGORY.weddings;
   }
 
   return ALT_BY_CATEGORY[category];
@@ -125,11 +196,12 @@ const EXCLUDED_FROM_GALLERY = new Set([
   "/photos/boquets/hero-IMG_4193.webp",
   "/photos/boquets/bucket-img-3993.jpg",
   "/photos/706d1a0e22bfb79deb54ddb65fb3f1a4.jpg",
+  "/photos/hero/banner.jpg",
 ]);
 
 /** Featured first in the homepage scroll and gallery grid. */
 const GALLERY_PINNED_SRCS = [
-  "/photos/gardening/pick-your-own-cover.jpg",
+  "/photos/gardening/pick-your-own.jpg",
 ] as const;
 
 function photoMtimeMs(src: string): number {
@@ -206,6 +278,9 @@ export function getPhotoAt(index: number, category?: PhotoCategory): SitePhoto |
 }
 
 const HERO_PHOTO_SRCS = [
+  "/photos/hero/banner.jpg",
+  WEDDING_BANNER_PHOTO_SRC,
+  "/photos/gardening/pick-your-own-cutting.jpg",
   "/photos/boquets/hero-evi4.webp",
   "/photos/boquets/hero-img-4252.webp",
   "/photos/boquets/hero-IMG_4193.webp",
@@ -213,7 +288,7 @@ const HERO_PHOTO_SRCS = [
 
 const HERO_PHOTO_SRC = HERO_PHOTO_SRCS[0];
 
-const PICK_YOUR_OWN_PHOTO_SRC = "/photos/gardening/pick-your-own-cover.jpg";
+const PICK_YOUR_OWN_PHOTO_SRC = "/photos/gardening/pick-your-own.jpg";
 
 /** Flanks the Meet Rhoda card in the about scroll strip. */
 const ABOUT_STRIP_LEFT_RHODA_SRC =
@@ -271,7 +346,7 @@ export function getMeetRhodaPhoto(): SitePhoto {
   return (
     getAllPhotos().find((photo) => photo.src === MEET_RHODA_PHOTO_SRC) ?? {
       src: MEET_RHODA_PHOTO_SRC,
-      alt: "Rhoda in the zinnia field",
+      alt: "Rhoda gathering flowers beside the greenhouse at Front Porch Flowers",
       category: "gardening",
       subcategory: "rhoda",
     }
@@ -328,7 +403,7 @@ export function getPickYourOwnPhoto(): SitePhoto {
   return (
     getAllPhotos().find((photo) => photo.src === PICK_YOUR_OWN_PHOTO_SRC) || {
       src: PICK_YOUR_OWN_PHOTO_SRC,
-      alt: "Front Porch Flowers greenhouse and garden in Woodstock, NB",
+      alt: "Picking zinnias at pick-your-own in the Front Porch Flowers garden",
       category: "gardening",
       subcategory: "gardening",
     }
@@ -337,6 +412,38 @@ export function getPickYourOwnPhoto(): SitePhoto {
 
 export function getWorkshopPhotos(): SitePhoto[] {
   return getPhotosByCategory("workshops");
+}
+
+/** Wedding photos in a curated order for the weddings page and homepage teaser. */
+export function getWeddingBannerPhotos(): SitePhoto[] {
+  const bySrc = new Map(getAllPhotos().map((photo) => [photo.src, photo]));
+  return WEDDING_BANNER_PHOTO_SRCS.map(
+    (src) =>
+      bySrc.get(src) ?? {
+        src,
+        alt: "Wedding florals by Front Porch Flowers",
+        category: "weddings" as const,
+        subcategory: "weddings",
+      }
+  );
+}
+
+export function getWeddingPhotos(): SitePhoto[] {
+  const photos = getPhotosByCategory("weddings");
+  const byFile = new Map(
+    photos.map((photo) => [decodeURIComponent(photo.src).split("/").pop() || "", photo])
+  );
+
+  const ordered: SitePhoto[] = [];
+  for (const filename of WEDDING_PHOTO_ORDER) {
+    const photo = byFile.get(filename);
+    if (photo) {
+      ordered.push(photo);
+      byFile.delete(filename);
+    }
+  }
+
+  return [...ordered, ...byFile.values()];
 }
 
 function workshopPhotosInFolder(subcategory: string): SitePhoto[] {

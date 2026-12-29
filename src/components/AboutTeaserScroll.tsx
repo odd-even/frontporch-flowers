@@ -127,6 +127,8 @@ export function AboutTeaserScroll({
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const base = meetBaseWidth();
 
+      const photoImg = meetPhoto.querySelector("img");
+
       if (reduceMotion || isTouchLayout()) {
         meet.style.width = "";
         meet.style.height = "";
@@ -136,6 +138,7 @@ export function AboutTeaserScroll({
         meetTextCol.style.borderRadius = "";
         meetPhoto.style.width = "";
         meetPhoto.style.marginLeft = "";
+        if (photoImg) photoImg.style.objectPosition = "";
         delete meet.dataset.open;
         return;
       }
@@ -156,6 +159,12 @@ export function AboutTeaserScroll({
       meetTextCol.style.borderRadius = corners.text;
       meetPhoto.style.marginLeft = overlap > 0 ? `${-overlap}px` : "";
       meetPhoto.style.width = `${photoWidth + overlap}px`;
+
+      // As the photo opens, pan the crop upward so Rhoda stays in frame.
+      if (photoImg) {
+        const y = 62 - eased * 24;
+        photoImg.style.objectPosition = `48% ${y}%`;
+      }
     };
 
     /** Center the Rhoda card so outer flex gutters stay matched on both sides. */
@@ -353,7 +362,7 @@ export function AboutTeaserScroll({
               alt={rhodaPhoto.alt || "Rhoda among the flowers at Front Porch Flowers"}
               fill
               quality={90}
-              className="object-cover object-[72%_38%]"
+              className="object-cover object-[48%_62%]"
               sizes="92vw"
             />
             <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-end gap-2.5 p-4">
@@ -414,7 +423,7 @@ export function AboutTeaserScroll({
                   alt=""
                   fill
                   quality={90}
-                  className="object-cover object-[72%_38%]"
+                  className="object-cover object-[48%_62%]"
                   sizes="(max-width: 640px) 80vw, 400px"
                   draggable={false}
                 />

@@ -5,6 +5,7 @@ import { getFacebookPageUrl } from "@/lib/facebook";
 
 const EXPLORE_LINKS = [
   { href: "/#about", label: "About" },
+  { href: "/weddings", label: "Weddings" },
   { href: "/#bouquets", label: "Bouquets" },
   { href: "/#events", label: "Events" },
   { href: "/#follow", label: "Follow" },

@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-type BannerItem = {
+export type BannerItem = {
   id: string;
   href: string;
+  eyebrow: string;
   title: string;
   detail: string;
+  cta: string;
 };
 
 const ROTATE_MS = 4500;
@@ -44,7 +46,7 @@ export function WorkshopBannerRotator({ items }: { items: BannerItem[] }) {
         aria-live="polite"
       >
         <span className="shrink-0 text-[10px] font-medium uppercase tracking-[0.16em] text-cream/70">
-          Workshop
+          {item.eyebrow}
         </span>
         <span className="hidden h-2.5 w-px shrink-0 bg-cream/25 sm:block" aria-hidden="true" />
         <span
@@ -53,10 +55,12 @@ export function WorkshopBannerRotator({ items }: { items: BannerItem[] }) {
           }`}
         >
           {item.title}
-          <span className="font-normal text-cream/75"> {item.detail}</span>
+          {item.detail ? (
+            <span className="hidden font-normal text-cream/75 sm:inline"> {item.detail}</span>
+          ) : null}
         </span>
         <span className="ml-auto hidden shrink-0 items-center gap-0.5 text-xs font-medium text-cream sm:inline-flex">
-          Details
+          {item.cta}
           <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 6l6 6-6 6" />
           </svg>

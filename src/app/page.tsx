@@ -4,8 +4,9 @@ import { Hero } from "@/components/Hero";
 import { AboutTeaser, EventsTeaser } from "@/components/AboutTeaser";
 import { PaymentOptions } from "@/components/PaymentOptions";
 import { FacebookFeed } from "@/components/FacebookFeed";
+import { WeddingsTeaser } from "@/components/WeddingsTeaser";
 import { getContactEmail } from "@/lib/email";
-import { getHeroPhotos } from "@/lib/photos.server";
+import { getHeroPhotos, getWeddingBannerPhotos } from "@/lib/photos.server";
 import { getSiteSettings } from "@/lib/queries";
 import { isSquareConfigured } from "@/lib/square";
 import { LOCAL_SEO, SITE_NAME, pageMetadata } from "@/lib/seo";
@@ -47,6 +48,7 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   const settings = await getSiteSettings();
   const heroPhotos = getHeroPhotos();
+  const weddingPhotos = getWeddingBannerPhotos();
 
   const etransferEmail =
     process.env.NEXT_PUBLIC_ETRANSFER_EMAIL || "rhoda@frontporchflowers.ca";
@@ -57,6 +59,7 @@ export default async function HomePage() {
     <>
       <Hero photos={heroPhotos} />
       <AboutTeaser />
+      <WeddingsTeaser photos={weddingPhotos} />
       <EventsTeaser />
       <section id="bouquets" className="scroll-mt-24 pt-8 pb-10 md:pt-16 md:pb-14">
         <div className="max-w-6xl mx-auto px-6">
