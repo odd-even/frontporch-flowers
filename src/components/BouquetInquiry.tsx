@@ -10,9 +10,7 @@ import {
   canCheckoutBouquet,
   formatCents,
 } from "@/lib/bouquet-pricing";
-
-/** Everyday bouquets are closed until next spring. Wedding and event requests stay open. */
-const SEASONAL_BOUQUETS_CLOSED = true;
+import { SEASONAL_BOUQUETS_CLOSED, WEDDING_BOOKING_YEAR } from "@/lib/season";
 
 const CUSTOM_DATE_ID = "custom" as const;
 const SAME_DAY_CUTOFF_HOUR = 10;
@@ -193,7 +191,7 @@ export const PRESENTATION_OPTIONS = [
     id: "custom",
     label: "Weddings & events",
     shortLabel: "Weddings & events",
-    hint: "for next year",
+    hint: `for ${WEDDING_BOOKING_YEAR}`,
     price: "From $75",
     imageSrc: "/photos/weddings/img_3427.jpg",
   },
@@ -1233,7 +1231,7 @@ function InquiryModal({
         <div className="p-6 sm:p-8">
           {closedForSeason ? (
             <div className="text-center py-6 sm:py-8">
-              <p className="text-sage text-xs uppercase tracking-[0.2em] mb-3">
+              <p className="text-sage-dark text-xs uppercase tracking-[0.2em] mb-3">
                 Order a bouquet
               </p>
               <h2
@@ -1243,12 +1241,12 @@ function InquiryModal({
                 Closed for the season
               </h2>
               <p className="text-warm-brown/90 leading-relaxed mb-8">
-                Check back next spring.
+                Everyday bouquets are back in spring.
               </p>
               <button
                 type="button"
                 onClick={onClose}
-                className="btn bg-sage text-cream hover:bg-sage-dark"
+                className="btn bg-sage-dark text-cream hover:bg-moss"
               >
                 Close
               </button>
@@ -1263,15 +1261,15 @@ function InquiryModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="btn bg-sage text-cream hover:bg-sage-dark"
+                className="btn bg-sage-dark text-cream hover:bg-moss"
               >
                 Done
               </button>
             </div>
           ) : (
             <>
-              <p className="text-sage text-xs uppercase tracking-[0.2em] mb-2">
-                {eventRequest ? "For next year" : "Custom request"}
+              <p className="text-sage-dark text-xs uppercase tracking-[0.2em] mb-2">
+                {eventRequest ? `For ${WEDDING_BOOKING_YEAR}` : "Custom request"}
               </p>
               <h2
                 id="bouquet-inquiry-title"
@@ -1313,7 +1311,7 @@ function InquiryModal({
                         setCustomDateNote(event.target.value);
                         setPickupDate(CUSTOM_DATE_ID);
                       }}
-                      placeholder="e.g. June 14, 2027"
+                      placeholder={`e.g. June 14, ${WEDDING_BOOKING_YEAR}`}
                       className="w-full rounded-xl border border-sage/45 bg-cream px-4 py-3 text-base text-charcoal placeholder:text-warm-brown/55 focus:outline-none focus:border-sage/70"
                     />
                   </div>
@@ -1510,13 +1508,13 @@ export function BouquetInquiry({
   }
 
   function handleOpen() {
-    applyDefaults();
+    // Keep anything already typed; start fresh the first time or after sending.
+    if (submitted || !pickupDate) applyDefaults();
     setOpen(true);
   }
 
   function handleClose() {
     setOpen(false);
-    applyDefaults();
   }
 
   async function handleSubmitEmail() {
@@ -1590,12 +1588,16 @@ export function BouquetInquiry({
     }
   }
 
+  if (closedForSeason) {
+    return <p className="mt-4 text-sm font-medium text-sage-dark">Back in spring</p>;
+  }
+
   return (
     <>
       <button
         type="button"
         onClick={handleOpen}
-        className="mt-4 inline-flex items-center gap-2 text-sage-dark font-medium hover:text-sage transition-colors"
+        className="mt-4 inline-flex items-center gap-2 text-sage-dark font-medium hover:text-moss transition-colors"
       >
         I&apos;d like something similar
         <ArrowIcon />
@@ -1678,7 +1680,7 @@ function BouquetOrderSession({
   const totalCents = bouquetOrderTotalCents(presentation, quantity);
   const totalLabel = totalCents != null ? formatCents(totalCents) : null;
 
-  function resetForm(nextPresentation: PresentationId = presentation) {
+  function resetForm(nextPresentation: PresentationId) {
     const days = getUpcomingDays();
     setPresentation(nextPresentation);
     setColor(DEFAULT_PREFERENCES.color);
@@ -1697,13 +1699,18 @@ function BouquetOrderSession({
   }
 
   function openOrder(nextPresentation: PresentationId = DEFAULT_PREFERENCES.presentation) {
-    resetForm(nextPresentation);
+    // Keep anything already typed; start fresh the first time or after sending.
+    if (submitted || !pickupDate) {
+      resetForm(nextPresentation);
+    } else {
+      setPresentation(nextPresentation);
+      setSubmitError(null);
+    }
     setOpen(true);
   }
 
   function handleClose() {
     setOpen(false);
-    resetForm();
   }
 
   async function handleSubmitEmail() {
@@ -1868,14 +1875,16 @@ export function FinishRequestPicker({
       {(openOrder) => (
         <div>
           <Reveal variant="up" className="mb-8">
-            <p className="text-sage text-sm uppercase tracking-[0.2em] mb-2">
+            <p className="text-sage-dark text-sm uppercase tracking-[0.2em] mb-2">
               Choose an arrangement
             </p>
             <h3 className="font-display text-4xl md:text-5xl text-charcoal mb-2">
               Order a bouquet
             </h3>
             <p className="text-warm-brown/80 max-w-xl">
-              Closed for the season. Wedding and event requests for next year are still open.
+              {SEASONAL_BOUQUETS_CLOSED
+                ? `Closed for the season. Wedding and event requests for ${WEDDING_BOOKING_YEAR} are open now.`
+                : "Pick a style, then choose your colours and pickup day."}
             </p>
           </Reveal>
 
@@ -1927,7 +1936,11 @@ export function FinishRequestPicker({
                       <span className="block text-base font-medium text-cream tabular-nums leading-none">
                         {option.price}
                       </span>
-                      {option.price !== "Get in touch" ? (
+                      {SEASONAL_BOUQUETS_CLOSED && option.id !== "custom" ? (
+                        <span className="block text-[11px] text-cream/85 leading-tight mt-1">
+                          back in spring
+                        </span>
+                      ) : option.price !== "Get in touch" ? (
                         <span className="block text-[11px] text-cream/70 leading-tight mt-1">
                           pickup
                         </span>

@@ -25,7 +25,7 @@ export function GalleryGrid({ photos }: GalleryGridProps) {
             onClick={() => setFilter(item.id)}
             className={`btn px-4 py-1.5 transition-colors ${
               filter === item.id
-                ? "bg-sage text-cream"
+                ? "bg-sage-dark text-cream"
                 : "bg-cream-dark text-warm-brown hover:bg-sage/20"
             }`}
           >

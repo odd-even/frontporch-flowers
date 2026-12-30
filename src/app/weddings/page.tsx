@@ -5,19 +5,20 @@ import { WeddingHero } from "@/components/WeddingHero";
 import { WeddingInquiryButton } from "@/components/WeddingInquiryButton";
 import { getWeddingBannerPhotos, getWeddingPhotos } from "@/lib/photos.server";
 import { pageMetadata } from "@/lib/seo";
+import { WEDDING_BOOKING_YEAR } from "@/lib/season";
 import { isSquareConfigured } from "@/lib/square";
 
 export const metadata = pageMetadata({
   title: "Wedding Flowers",
   description:
-    "Wedding flowers from Front Porch Flowers in Woodstock, NB. Bridal bouquets, bridesmaid bouquets, and DIY buckets for next year.",
+    `Wedding flowers from Front Porch Flowers in Woodstock, NB. Bridal bouquets, bridesmaid bouquets, and DIY buckets for ${WEDDING_BOOKING_YEAR}.`,
   path: "/weddings",
 });
 
 const HOW_IT_WORKS = [
   {
     title: "Seasonal flowers",
-    body: "I do wedding flowers from late spring through early fall, while the garden is blooming. Everyday bouquets are closed for the winter. Wedding requests for next year are open now.",
+    body: `I do wedding flowers from late spring through early fall, while the garden is blooming. Everyday bouquets are closed for the winter. Wedding requests for ${WEDDING_BOOKING_YEAR} are open now.`,
   },
   {
     title: "Tell me about the day",
@@ -76,7 +77,7 @@ export default function WeddingsPage() {
       <section className="py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-center">
           <Reveal variant="up">
-            <p className="text-sage text-sm uppercase tracking-[0.2em] mb-3">
+            <p className="text-sage-dark text-sm uppercase tracking-[0.2em] mb-3">
               Front Porch Flowers
             </p>
             <h2 className="font-display text-3xl md:text-4xl text-charcoal mb-4">
@@ -89,7 +90,7 @@ export default function WeddingsPage() {
               </p>
               <p>
                 I like doing smaller weddings. If you&apos;re getting married around
-                Woodstock next year, send me a note and I&apos;ll get back to you.
+                Woodstock in {WEDDING_BOOKING_YEAR}, send me a note and I&apos;ll get back to you.
               </p>
             </div>
             <div className="mt-8">
@@ -142,7 +143,7 @@ export default function WeddingsPage() {
       <section id="wedding-options" className="scroll-mt-24 py-16 md:py-20 bg-cream-dark/30">
         <div className="max-w-6xl mx-auto px-6">
           <Reveal variant="up" className="mb-10">
-            <p className="text-sage text-sm uppercase tracking-[0.2em] mb-3">Bridal packages</p>
+            <p className="text-sage-dark text-sm uppercase tracking-[0.2em] mb-3">Bridal packages</p>
             <h2 className="font-display text-3xl md:text-4xl text-charcoal mb-3">
               Bouquets and DIY buckets
             </h2>
@@ -168,7 +169,7 @@ export default function WeddingsPage() {
       <section className="py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-6">
           <Reveal variant="up" className="mb-10">
-            <p className="text-sage text-sm uppercase tracking-[0.2em] mb-3">Colours</p>
+            <p className="text-sage-dark text-sm uppercase tracking-[0.2em] mb-3">Colours</p>
             <h2 className="font-display text-3xl md:text-4xl text-charcoal mb-3">
               Soft or bright
             </h2>
@@ -219,7 +220,7 @@ export default function WeddingsPage() {
         <section className="py-16 md:py-24 bg-cream-dark/30">
           <div className="max-w-6xl mx-auto px-6">
             <Reveal variant="up" className="mb-10">
-              <p className="text-sage text-sm uppercase tracking-[0.2em] mb-3">
+              <p className="text-sage-dark text-sm uppercase tracking-[0.2em] mb-3">
                 From a recent wedding
               </p>
               <h2 className="font-display text-3xl md:text-4xl text-charcoal mb-3">
@@ -237,7 +238,7 @@ export default function WeddingsPage() {
       <section className="py-16 md:py-20">
         <div className="max-w-3xl mx-auto px-6">
           <Reveal variant="up">
-            <p className="text-sage text-sm uppercase tracking-[0.2em] mb-3">
+            <p className="text-sage-dark text-sm uppercase tracking-[0.2em] mb-3">
               Things to know
             </p>
             <h2 className="font-display text-3xl md:text-4xl text-charcoal mb-6">
@@ -256,7 +257,7 @@ export default function WeddingsPage() {
         <div className="max-w-2xl mx-auto px-6 text-center">
           <Reveal variant="up">
             <h2 className="font-display text-3xl md:text-4xl text-charcoal mb-4">
-              Getting married next year?
+              Getting married in {WEDDING_BOOKING_YEAR}?
             </h2>
             <p className="text-warm-brown/80 mb-8 leading-relaxed">
               Send me your date and what you need. I&apos;ll follow up by email.

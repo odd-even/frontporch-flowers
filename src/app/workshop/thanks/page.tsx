@@ -64,7 +64,7 @@ export default async function WorkshopThanksPage({
 
       <section className="relative py-16 md:py-24">
         <div className="max-w-xl mx-auto px-6">
-          <p className="text-sage text-xs uppercase tracking-[0.22em] mb-3">
+          <p className="text-sage-dark text-xs uppercase tracking-[0.22em] mb-3">
             You’re booked
           </p>
           <h1 className="font-display text-4xl md:text-5xl text-charcoal leading-[1.05] mb-4 text-balance">

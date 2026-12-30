@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { buildWorkshopCustomerReceiptHtml } from "@/lib/bouquet-request.server";
 
 const sample = {
@@ -14,6 +15,8 @@ const sample = {
 };
 
 export function GET() {
+  if (process.env.NODE_ENV === "production") notFound();
+
   const html = buildWorkshopCustomerReceiptHtml(sample, {
     absoluteImages: false,
   });

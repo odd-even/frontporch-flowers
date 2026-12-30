@@ -2,6 +2,7 @@ import Image from "next/image";
 import { BouquetInquiry, FinishRequestPicker } from "@/components/BouquetInquiry";
 import type { Bouquet } from "@/lib/types";
 import { getDistinctBouquetPhotoSrcs, getPhotosByCategory } from "@/lib/photos.server";
+import { SEASONAL_BOUQUETS_CLOSED } from "@/lib/season";
 import { getContactEmail } from "@/lib/email";
 
 interface BouquetCardProps {
@@ -12,6 +13,8 @@ interface BouquetCardProps {
 }
 
 export function BouquetCard({ bouquet, imageSrc, contactEmail, squareReady = false }: BouquetCardProps) {
+  const inSeason = Boolean(bouquet.featured) && !SEASONAL_BOUQUETS_CLOSED;
+
   return (
     <article className="group">
       <div className="relative aspect-[3/4] overflow-hidden rounded-2xl mb-4 bg-cream-dark">
@@ -22,9 +25,9 @@ export function BouquetCard({ bouquet, imageSrc, contactEmail, squareReady = fal
           className="object-cover transition-transform duration-700 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 33vw"
         />
-        {(bouquet.featured || (bouquet.tags && bouquet.tags.length > 0)) && (
+        {(inSeason || (bouquet.tags && bouquet.tags.length > 0)) && (
           <div className="absolute top-4 left-4 right-4 flex flex-wrap gap-2">
-            {bouquet.featured && (
+            {inSeason && (
               <span className="px-3 py-1 bg-cream/90 text-xs font-medium uppercase tracking-wider text-warm-brown rounded-full">
                 Flowers in season
               </span>
@@ -32,7 +35,7 @@ export function BouquetCard({ bouquet, imageSrc, contactEmail, squareReady = fal
             {bouquet.tags?.map((tag) => (
               <span
                 key={tag}
-                className="px-3 py-1 bg-sage text-cream text-xs font-medium uppercase tracking-wider rounded-full"
+                className="px-3 py-1 bg-sage-dark text-cream text-xs font-medium uppercase tracking-wider rounded-full"
               >
                 {tag}
               </span>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type MouseEvent } from "react";
+import { SEASONAL_BOUQUETS_CLOSED } from "@/lib/season";
 import type { SitePhoto } from "@/lib/photos.shared";
 
 const ROTATE_MS = 4000;
@@ -128,10 +129,10 @@ export function Hero({ tagline, photos }: HeroProps) {
               ) : (
                 <>
                   <Link
-                    href="#bouquets"
+                    href={SEASONAL_BOUQUETS_CLOSED ? "/weddings" : "#bouquets"}
                     className="btn bg-terracotta text-cream hover:bg-terracotta-dark"
                   >
-                    Order a bouquet
+                    {SEASONAL_BOUQUETS_CLOSED ? "Wedding flowers" : "Order a bouquet"}
                   </Link>
                   <Link
                     href="#events"

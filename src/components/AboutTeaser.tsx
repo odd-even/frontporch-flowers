@@ -144,7 +144,7 @@ export function PageHeader({
     <div className="bg-brand-wash-header border-b border-sage/15 py-16 md:py-24">
       <Reveal variant="up" className="max-w-6xl mx-auto px-6">
         {eyebrow && (
-          <p className="text-sage text-sm uppercase tracking-[0.2em] mb-3">{eyebrow}</p>
+          <p className="text-sage-dark text-sm uppercase tracking-[0.2em] mb-3">{eyebrow}</p>
         )}
         <h1 className="font-display text-4xl md:text-6xl text-charcoal mb-4">
           {title}

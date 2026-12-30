@@ -140,7 +140,7 @@ export function PaymentOptions({
               </button>
 
               <div className="p-6 sm:p-8 text-left">
-                <p className="text-sage text-xs uppercase tracking-[0.2em] mb-2">
+                <p className="text-sage-dark text-xs uppercase tracking-[0.2em] mb-2">
                   Front Porch Flowers
                 </p>
                 <h2
@@ -202,7 +202,7 @@ export function PaymentOptions({
                 <button
                   type="button"
                   onClick={close}
-                  className="mt-6 btn w-full bg-sage text-cream hover:bg-sage-dark"
+                  className="mt-6 btn w-full bg-sage-dark text-cream hover:bg-moss"
                 >
                   Done
                 </button>

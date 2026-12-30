@@ -13,7 +13,7 @@ export function WorkshopCard({ workshop }: WorkshopCardProps) {
       <div className="flex items-start justify-between gap-4 mb-4">
         <time
           dateTime={workshop.date}
-          className="text-center bg-sage text-cream rounded-xl px-4 py-2 min-w-[4.5rem]"
+          className="text-center bg-sage-dark text-cream rounded-xl px-4 py-2 min-w-[4.5rem]"
         >
           <span className="block text-xs uppercase tracking-wider opacity-80">
             {new Date(workshop.date + "T12:00:00").toLocaleDateString("en-US", { month: "short" })}
@@ -93,7 +93,7 @@ export function WorkshopsSection({
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
-            <p className="text-sage text-sm uppercase tracking-[0.2em] mb-3">
+            <p className="text-sage-dark text-sm uppercase tracking-[0.2em] mb-3">
               Gather &amp; create
             </p>
             <h2 className="font-display text-4xl md:text-5xl text-charcoal">
@@ -124,7 +124,7 @@ export function WorkshopsSection({
               href={facebookHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn gap-2 bg-sage text-cream hover:bg-sage-dark"
+              className="btn gap-2 bg-sage-dark text-cream hover:bg-moss"
             >
               <FacebookIcon className="w-5 h-5" />
               See Facebook page

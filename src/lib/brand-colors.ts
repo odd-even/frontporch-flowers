@@ -21,17 +21,17 @@ export const BRAND_COLORS = {
   creamDark: "#f0ebe0",
 
   sage: "#8fa896",
-  sageDark: "#6d8574",
+  sageDark: "#597061",
   sageLight: BRAND_GRADIENT.green,
 
-  terracotta: "#c97a6b",
-  terracottaDark: "#a86255",
+  terracotta: "#a05345",
+  terracottaDark: "#8f4a3d",
 
   dustyRose: "#dba8a6",
 
   warmBrown: "#5c4a3d",
   charcoal: "#2d2926",
-  moss: "#5c7564",
+  moss: "#4b6153",
   deepBlueGreen: "#1e201d",
   followBand: "#182126",
 } as const;

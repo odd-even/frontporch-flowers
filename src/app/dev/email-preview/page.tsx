@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 export const metadata = {
   title: "Email preview",
@@ -6,6 +7,8 @@ export const metadata = {
 };
 
 export default function EmailPreviewPage() {
+  if (process.env.NODE_ENV === "production") notFound();
+
   return (
     <main className="min-h-screen bg-[#efe8dc] px-4 py-16">
       <div className="mx-auto max-w-xl">

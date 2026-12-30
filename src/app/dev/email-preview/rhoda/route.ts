@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { buildWorkshopPaidEmailHtml } from "@/lib/bouquet-request.server";
 
 const sample = {
@@ -15,6 +16,8 @@ const sample = {
 };
 
 export function GET() {
+  if (process.env.NODE_ENV === "production") notFound();
+
   const html = buildWorkshopPaidEmailHtml(sample, { absoluteImages: false });
   return new Response(html, {
     headers: {

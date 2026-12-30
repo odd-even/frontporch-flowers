@@ -6,6 +6,7 @@ import {
   PRESENTATION_LABELS,
   parseBouquetQuantity,
 } from "@/lib/bouquet-pricing";
+import { SEASONAL_BOUQUETS_CLOSED } from "@/lib/season";
 import { createBouquetCheckoutLink, isSquareConfigured } from "@/lib/square";
 
 export const runtime = "nodejs";
@@ -50,8 +51,7 @@ function formatPickupLabel(
 }
 
 export async function POST(request: Request) {
-  const seasonalCheckoutClosed = true as boolean;
-  if (seasonalCheckoutClosed) {
+  if (SEASONAL_BOUQUETS_CLOSED) {
     return NextResponse.json(
       {
         error:

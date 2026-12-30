@@ -223,7 +223,7 @@ export function EventBookingForm({
 
               <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-6">
                 <div>
-                  <p className="text-sage text-xs uppercase tracking-[0.2em] mb-2">
+                  <p className="text-sage-dark text-xs uppercase tracking-[0.2em] mb-2">
                     {eventTitle}
                   </p>
                   <h2

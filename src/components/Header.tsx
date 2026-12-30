@@ -51,11 +51,11 @@ function heroScrollBlurStyle(blend: number): CSSProperties {
 const socialPillClass = (lightText: boolean) =>
   lightText
     ? "flex items-center gap-0.5 rounded-full border border-cream/30 bg-cream/10 p-0.5 text-cream backdrop-blur-sm"
-    : "flex items-center gap-0.5 rounded-full bg-sage p-0.5 text-cream";
+    : "flex items-center gap-0.5 rounded-full bg-sage-dark p-0.5 text-cream";
 
 const socialIconClass = (lightText: boolean) =>
   `flex items-center justify-center rounded-full p-1.5 transition-colors ${
-    lightText ? "hover:bg-cream/20" : "hover:bg-sage-dark"
+    lightText ? "hover:bg-cream/20" : "hover:bg-moss"
   }`;
 
 export function Header() {

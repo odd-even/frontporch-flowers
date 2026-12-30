@@ -344,12 +344,12 @@ export function AboutTeaserScroll({
       {/* Mobile: brand gradient intro + photo (static, no scroll trap) */}
       <div className="sm:hidden px-6">
         <article className="overflow-hidden rounded-3xl ring-1 ring-charcoal/8">
-          <div className="relative overflow-hidden bg-brand-gradient bg-center [background-size:118%] px-7 py-9 text-center text-white">
-            <p className="text-sm text-white/80 mb-2 tracking-wide">Hello, I&apos;m</p>
+          <div className="relative overflow-hidden bg-brand-gradient bg-center [background-size:118%] px-7 py-9 text-center text-charcoal">
+            <p className="text-sm text-charcoal/90 mb-2 tracking-wide">Hello, I&apos;m</p>
             <p className="font-display text-[clamp(2.75rem,11vw,3.5rem)] leading-none mb-4">
               Rhoda
             </p>
-            <p className="text-white/88 leading-relaxed text-[0.95rem] max-w-[18rem] mx-auto text-balance">
+            <p className="text-charcoal/90 leading-relaxed text-[0.95rem] max-w-[18rem] mx-auto text-balance">
               I love sharing beauty with the world. Each bouquet is cut from what&apos;s
               blooming that week. I also host pick-your-own days and seasonal workshops
               when the garden has enough to share.
@@ -402,15 +402,15 @@ export function AboutTeaserScroll({
           <div ref={meetRef} data-meet className={`${MEET_CARD} relative z-10 rounded-3xl`}>
             <div
               ref={meetTextColRef}
-              className="relative z-10 h-full shrink-0 overflow-hidden bg-brand-pink bg-brand-gradient bg-center [background-size:118%] px-6 py-6 sm:px-7 sm:py-7 flex flex-col items-stretch justify-center text-left text-white isolate"
+              className="relative z-10 h-full shrink-0 overflow-hidden bg-brand-pink bg-brand-gradient bg-center [background-size:118%] px-6 py-6 sm:px-7 sm:py-7 flex flex-col items-stretch justify-center text-left text-charcoal isolate"
             >
-                <p className="w-full text-center text-sm text-white/80 mb-2 whitespace-nowrap">
+                <p className="w-full text-center text-sm text-charcoal/90 mb-2 whitespace-nowrap">
                   Hello, I&apos;m
                 </p>
                 <p className="w-full text-center font-display text-3xl sm:text-4xl leading-none mb-2.5 whitespace-nowrap">
                   Rhoda
                 </p>
-                <p className="w-full text-center text-white/85 leading-snug text-sm sm:text-[0.85rem]">
+                <p className="w-full text-center text-charcoal/90 leading-snug text-sm sm:text-[0.85rem]">
                   I love sharing beauty with the world. Each bouquet is cut from
                   what&apos;s blooming that week. I also host pick-your-own days and
                   seasonal workshops when the garden has enough to share.
